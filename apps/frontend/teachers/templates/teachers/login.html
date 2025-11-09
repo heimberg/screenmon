@@ -1,0 +1,15 @@
+{% extends "teachers/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Teacher Login" %} · ScreenMon{% endblock %}
+
+{% block content %}
+<section class="sm-card sm-login">
+  <h1>{% trans "Teacher Login" %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% trans "Sign In" %}</button>
+  </form>
+</section>
+{% endblock %}

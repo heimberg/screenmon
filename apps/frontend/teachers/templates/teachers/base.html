@@ -1,0 +1,71 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}ScreenMon Teacher Portal{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{% static 'teachers/css/dashboard.css' %}"
+    />
+  </head>
+  <body>
+    <header class="sm-header">
+      <div class="sm-brand">{% trans "ScreenMon Teacher Portal" %}</div>
+      <nav>
+        <form
+          class="sm-lang-toggle"
+          method="post"
+          action="{% url 'set_language' %}"
+        >
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+          <input
+            type="hidden"
+            name="language"
+            id="langInput"
+            value="{{ request.LANGUAGE_CODE }}"
+          />
+          <label class="sm-switch">
+            <input
+              type="checkbox"
+              id="langSlider"
+              {% if request.LANGUAGE_CODE == 'de' %}checked{% endif %}
+            />
+            <span class="sm-slider"></span>
+            <span class="sm-switch-labels">
+              <span>EN</span>
+              <span>DE</span>
+            </span>
+          </label>
+        </form>
+        {% if request.user.is_authenticated %}
+        <span>{{ request.user.email }}</span>
+        <a href="{% url 'teachers:logout' %}">{% trans "Logout" %}</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main class="sm-main">
+      {% for message in messages %}
+      <div class="sm-alert sm-alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.getElementById("langSlider");
+        if (slider) {
+          slider.addEventListener("change", function () {
+            const languageInput = document.getElementById("langInput");
+            languageInput.value = this.checked ? "de" : "en";
+            this.form.submit();
+          });
+        }
+
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screenmon-frontend 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-05-01 00:00+0000\n"
+"PO-Revision-Date: 2024-05-01 00:00+0000\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "English"
+msgstr "Englisch"
+
+msgid "German"
+msgstr "Deutsch"
+
+msgid "ScreenMon Teacher Portal"
+msgstr "ScreenMon Lehrerportal"
+
+msgid "Logout"
+msgstr "Abmelden"
+
+msgid "Teacher Login"
+msgstr "Lehrer-Login"
+
+msgid "Sign In"
+msgstr "Anmelden"
+
+msgid "Dashboard"
+msgstr "Übersicht"
+
+msgid "Create Session Code"
+msgstr "Sitzungscode erstellen"
+
+msgid "Codes auto-expire and data is purged after %(retention_days)s days."
+msgstr "Codes laufen automatisch ab und Daten werden nach %(retention_days)s Tagen gelöscht."
+
+msgid "Generate Code"
+msgstr "Code generieren"
+
+msgid "Active Sessions"
+msgstr "Aktive Sitzungen"
+
+msgid "Session Code"
+msgstr "Sitzungscode"
+
+msgid "Total Captures"
+msgstr "Gesamtaufnahmen"
+
+msgid "Captures"
+msgstr "Aufnahmen"
+
+msgid "Last activity"
+msgstr "Letzte Aktivität"
+
+msgid "Timestamp"
+msgstr "Zeitstempel"
+
+msgid "Active Window"
+msgstr "Aktives Fenster"
+
+msgid "Active URL"
+msgstr "Aktive URL"
+
+msgid "Anomaly"
+msgstr "Anomalie"
+
+msgid "Screenshot"
+msgstr "Screenshot"
+
+msgid "View"
+msgstr "Anzeigen"
+
+msgid "Candidate ID"
+msgstr "Kandidat-ID"
+
+msgid "No captures have been ingested for this session yet."
+msgstr "Für diese Sitzung wurden noch keine Aufnahmen erfasst."
+
+msgid "AI overview"
+msgstr "AI-Übersicht"
+
+msgid "Not scheduled"
+msgstr "Nicht geplant"
+
+msgid "Summary will appear here once the AI analysis is available."
+msgstr "Die Zusammenfassung erscheint hier, sobald die KI-Analyse verfügbar ist."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Exam"
+msgstr "Prüfung"
+
+msgid "Expires"
+msgstr "Läuft ab"
+
+msgid "Max Candidates"
+msgstr "Max. Teilnehmende"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "Revoke"
+msgstr "Widerrufen"
+
+msgid "No sessions yet. Create one above."
+msgstr "Noch keine Sitzungen. Erstellen Sie oben eine."
+
+msgid "Session code %(code)s created for %(exam)s."
+msgstr "Sitzungscode %(code)s für %(exam)s erstellt."
+
+msgid "Session code %(code)s revoked."
+msgstr "Sitzungscode %(code)s widerrufen."
+
+msgid "Max candidates"
+msgstr "Max. Teilnehmende"
+
+msgid "Optional cap; leave blank for unlimited."
+msgstr "Optionales Limit; leer lassen für unbegrenzt."
+
+msgid "Exam title"
+msgstr "Prüfungstitel"
+
+msgid "Exam name"
+msgstr "Prüfungsname"
+
+msgid "DD/MM/YYYY HH:MM"
+msgstr "TT/MM/JJJJ SS:MM"
+
+msgid "Days"
+msgstr "Tage"
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "Duration must be greater than zero."
+msgstr "Die Dauer muss größer als null sein."
+
+msgid "Expiration cannot exceed seven days from now."
+msgstr "Der Ablauf darf nicht mehr als sieben Tage in der Zukunft liegen."

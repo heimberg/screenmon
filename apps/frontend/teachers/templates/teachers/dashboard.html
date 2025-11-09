@@ -1,0 +1,99 @@
+{% extends "teachers/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %} · ScreenMon{% endblock %}
+
+{% block content %}
+<section class="sm-card">
+  <h1>{% trans "Create Session Code" %}</h1>
+  <form method="post" class="sm-card-body">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="sm-form-list">
+      <div class="sm-form-field">
+        {{ form.exam_name.label_tag }}
+        {{ form.exam_name }}
+        {{ form.exam_name.errors }}
+      </div>
+    </div>
+    <div class="sm-duration-grid">
+      <div class="sm-form-field">
+        {{ form.duration_days.label_tag }}
+        {{ form.duration_days }}
+        {{ form.duration_days.errors }}
+      </div>
+      <div class="sm-form-field">
+        {{ form.duration_hours.label_tag }}
+        {{ form.duration_hours }}
+        {{ form.duration_hours.errors }}
+      </div>
+      <div class="sm-form-field">
+        {{ form.duration_minutes.label_tag }}
+        {{ form.duration_minutes }}
+        {{ form.duration_minutes.errors }}
+      </div>
+      <div class="sm-form-field">
+        {{ form.max_candidates.label_tag }}
+        {{ form.max_candidates }}
+        {{ form.max_candidates.errors }}
+        <small class="sm-hint-inline">{{ form.max_candidates.help_text }}</small>
+      </div>
+    </div>
+    <p class="sm-hint">
+      {% blocktrans %}Codes auto-expire and data is purged after {{ retention_days }} days.{% endblocktrans %}
+    </p>
+    <button type="submit">{% trans "Generate Code" %}</button>
+  </form>
+</section>
+
+<section class="sm-card">
+  <h2>{% trans "Active Sessions" %}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>{% trans "Code" %}</th>
+        <th>{% trans "Exam" %}</th>
+        <th>{% trans "Expires" %}</th>
+        <th>{% trans "Max Candidates" %}</th>
+        <th>{% trans "Status" %}</th>
+        <th>{% trans "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for session in active_codes %}
+      <tr>
+        <td><code>{{ session.code }}</code></td>
+        <td>
+          <a class="sm-table-link" href="{% url 'teachers:session-detail' session.pk %}">
+            {{ session.exam_name }}
+          </a>
+        </td>
+        <td>{{ session.expires_at|date:"d/m/Y H:i" }} UTC</td>
+        <td>{{ session.max_candidates|default:"—" }}</td>
+        <td>
+          {% if session.is_active %}
+            <span class="sm-status-badge active">{% trans "Active" %}</span>
+          {% else %}
+            <span class="sm-status-badge expired">{% trans "Expired" %}</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if session.is_active %}
+          <form method="post" action="{% url 'teachers:revoke-session' session.pk %}">
+            {% csrf_token %}
+            <button class="sm-link-button" type="submit">{% trans "Revoke" %}</button>
+          </form>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">{% trans "No sessions yet. Create one above." %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

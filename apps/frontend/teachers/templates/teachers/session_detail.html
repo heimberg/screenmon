@@ -1,0 +1,118 @@
+{% extends "teachers/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ session.exam_name }} · ScreenMon{% endblock %}
+
+{% block content %}
+<nav class="sm-breadcrumb">
+  <a href="{% url 'teachers:dashboard' %}">{% trans "Dashboard" %}</a>
+  <span>/</span>
+  <span>{{ session.exam_name }}</span>
+</nav>
+
+<section class="sm-card">
+  <header class="sm-session-meta">
+    <div>
+      <h1>{{ session.exam_name }}</h1>
+      <p class="sm-hint">
+        {% blocktrans with code=session.code expires=session.expires_at|date:"d/m/Y H:i" %}
+        Session {{ code }} expires at {{ expires }} UTC.
+        {% endblocktrans %}
+      </p>
+    </div>
+    <div class="sm-meta-grid">
+      <div>
+        <span>{% trans "Session Code" %}</span>
+        <strong><code>{{ session.code }}</code></strong>
+      </div>
+      <div>
+        <span>{% trans "Total Captures" %}</span>
+        <strong>{{ total_captures }}</strong>
+      </div>
+      <div>
+        <span>{% trans "Max Candidates" %}</span>
+        <strong>{{ session.max_candidates|default:"—" }}</strong>
+      </div>
+    </div>
+  </header>
+
+  {% if grouped_captures %}
+  <div class="sm-student-groups">
+    {% for student, captures, insight in grouped_captures %}
+    <article class="sm-student-card">
+      <header>
+        <div>
+          <h2>{{ student.display_name }}</h2>
+          <small class="sm-hint-inline">{% trans "Candidate ID" %}: {{ student.candidate_id }}</small>
+        </div>
+        <div class="sm-chip-stack">
+          <span class="sm-chip">{% trans "Captures" %}: {{ captures|length }}</span>
+          <span class="sm-chip">
+            {% trans "Last activity" %}:
+            {% if captures|length %}{{ captures.0.captured_at|date:"d/m/Y H:i" }}{% else %}—{% endif %}
+          </span>
+        </div>
+      </header>
+      <div class="sm-insight-banner">
+        <span class="sm-chip {% if insight and insight.status == 'completed' %}chip-success{% endif %}">
+          {% trans "AI overview" %}:
+          {% if insight %}
+            {{ insight.get_status_display }}
+          {% else %}
+            {% trans "Not scheduled" %}
+          {% endif %}
+        </span>
+        <p>
+          {% if insight and insight.summary %}
+            {{ insight.summary }}
+          {% else %}
+            {% trans "Summary will appear here once the AI analysis is available." %}
+          {% endif %}
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>{% trans "Timestamp" %}</th>
+            <th>{% trans "Active Window" %}</th>
+            <th>{% trans "Active URL" %}</th>
+            <th>{% trans "Anomaly" %}</th>
+            <th>{% trans "Screenshot" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for capture in captures %}
+          <tr>
+            <td>{{ capture.captured_at|date:"d/m/Y H:i" }} UTC</td>
+            <td>{{ capture.active_window }}</td>
+            <td>
+              {% if capture.active_url %}
+              <a href="{{ capture.active_url }}" target="_blank" rel="noreferrer">{{ capture.active_url|truncatechars:40 }}</a>
+              {% else %}
+              —
+              {% endif %}
+            </td>
+            <td>
+              <span class="sm-chip {% if capture.is_alert %}chip-alert{% endif %}">
+                {{ capture.anomaly_score }}
+              </span>
+            </td>
+            <td>
+              {% if capture.screenshot_url %}
+              <a class="sm-link-button" href="{{ capture.screenshot_url }}" target="_blank" rel="noreferrer">{% trans "View" %}</a>
+              {% else %}
+              —
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>{% trans "No captures have been ingested for this session yet." %}</p>
+  {% endif %}
+</section>
+{% endblock %}
